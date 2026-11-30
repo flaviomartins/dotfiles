@@ -28,12 +28,8 @@ brew "autoconf"
 brew "ncurses"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# C library of Git core methods that is re-entrant and linkable
-brew "libgit2"
 # Regular expressions library
 brew "oniguruma"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # High performance key/value database
@@ -142,6 +138,10 @@ brew "tree-sitter"
 brew "emacs"
 # Run arbitrary commands when files change
 brew "entr"
+# C library of Git core methods that is re-entrant and linkable
+brew "libgit2"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -611,8 +611,6 @@ cask "quicklook-video"
 cask "reader", pin: true
 # Import highlights from Apple Books to Readwise
 cask "readwise-ibooks"
-# Font manager that helps preview, install, sync and manage fonts
-cask "rightfont"
 # Helper application for Things
 cask "thingsmacsandboxhelper"
 # Customizable email client
