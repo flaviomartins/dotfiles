@@ -25,3 +25,5 @@ Host *
   AddKeysToAgent yes
   # Forwarding the authentication agent
   ForwardAgent yes
+  # Prefer hybrid post-quantum key exchange
+  KexAlgorithms ^mlkem768x25519-sha256
