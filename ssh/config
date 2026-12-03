@@ -25,5 +25,9 @@ Host *
   AddKeysToAgent yes
   # Forwarding the authentication agent
   ForwardAgent yes
-  # Prefer hybrid post-quantum key exchange
+  # Prefer hybrid post-quantum key exchange algorithms
   KexAlgorithms ^mlkem768x25519-sha256
+  # Prefer hybrid post-quantum public key algorithms
+  PubkeyAcceptedAlgorithms ^ssh-mldsa44-ed25519
+  # Prefer hybrid post-quantum host key algorithms
+  HostKeyAlgorithms ^ssh-mldsa44-ed25519
