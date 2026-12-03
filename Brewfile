@@ -140,8 +140,6 @@ brew "emacs"
 brew "entr"
 # C library of Git core methods that is re-entrant and linkable
 brew "libgit2"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -310,6 +308,8 @@ brew "lazygit"
 brew "mpdecimal"
 # Pager program similar to more
 brew "less"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Sophisticated file transfer program
 brew "lftp"
 # Adaptive Entropy Coding implementing Golomb-Rice algorithm
@@ -564,14 +564,23 @@ cask "element"
 cask "fastmail"
 # Web browser
 cask "firefox@developer-edition"
+# Sans serif with distinct letterforms designed for readers with low vision
 cask "font-atkinson-hyperlegible"
+# Monospaced low-vision reading font with distinct letters and numerals
 cask "font-atkinson-hyperlegible-mono"
+# Expanded family of low-vision reading fonts with variable weights
 cask "font-atkinson-hyperlegible-next"
+# Monospaced coding typeface with ligatures and Nerd Fonts icons
 cask "font-cascadia-code-nf"
+# Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Fira patched with Nerd Fonts developer icons
 cask "font-fira-mono-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Transitional serif typeface for Latin, Greek and Cyrillic
 cask "font-literata"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
