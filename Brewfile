@@ -1,4 +1,5 @@
 tap "buo/cask-upgrade", trusted: true
+tap "jordond/tap"
 tap "openai/tools"
 # Perceptual video quality assessment based on multi-method fusion
 brew "libvmaf"
@@ -532,6 +533,8 @@ brew "zimg"
 brew "zip"
 # UNIX shell (command interpreter)
 brew "zsh"
+# Disk usage browser for the terminal
+brew "jordond/tap/dfdu", trusted: true
 # Webcam & audio device software
 cask "ankerwork"
 # Universal chat app powered by Matrix
