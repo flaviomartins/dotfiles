@@ -17,7 +17,7 @@ exposed = { yt-dlp = "yt-dlp", ffmpeg = "ffmpeg", ffprobe = "ffprobe", ffplay = 
 
 [envs.mysql]
 channels = ["conda-forge"]
-dependencies = { mysql-client = "*" }
+dependencies = { mysql-client = "*", mysql-libs = "*" }
 exposed = { myisam_ftdump = "myisam_ftdump", myisamchk = "myisamchk", myisamlog = "myisamlog", myisampack = "myisampack", mysql = "mysql", mysql_config_editor = "mysql_config_editor", mysql_migrate_keyring = "mysql_migrate_keyring", mysql_secure_installation = "mysql_secure_installation", mysql_tzinfo_to_sql = "mysql_tzinfo_to_sql", mysqladmin = "mysqladmin", mysqlbinlog = "mysqlbinlog", mysqlcheck = "mysqlcheck", mysqldump = "mysqldump", mysqlimport = "mysqlimport", mysqlshow = "mysqlshow", mysqlslap = "mysqlslap" }
 
 [envs.postgresql]
