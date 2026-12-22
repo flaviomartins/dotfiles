@@ -369,6 +369,8 @@ brew "make"
 brew "mbedtls"
 # High performance static file server
 brew "miniserve"
+# Minimal CLI coding agent
+brew "mistral-vibe"
 # Nice to use pager for humans
 brew "moor"
 # Collection of tools that nobody wrote when UNIX was young
@@ -537,6 +539,10 @@ brew "zsh"
 brew "jordond/tap/dfdu", trusted: true
 # Webcam & audio device software
 cask "ankerwork"
+# Agent orchestration platform
+cask "antigravity", pin: true
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # Universal chat app powered by Matrix
 cask "beeper"
 # Display management tool
@@ -553,6 +559,8 @@ cask "chatgpt", pin: true
 cask "claude", pin: true
 # Terminal-based AI coding assistant
 cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # Voice and text chat software
 cask "discord"
 # App to build and share containerised applications and microservices
@@ -589,6 +597,8 @@ cask "font-literata"
 cask "ghostty"
 # Native client for GitHub Copilot
 cask "github-copilot-app"
+# Native desktop AI assistant from Google
+cask "google-gemini", pin: true
 # Homebrew's official GUI
 cask "homebrew-app"
 # Secure video conferencing app
@@ -597,6 +607,8 @@ cask "jitsi-meet"
 cask "kekaexternalhelper"
 # Full TeX Live distribution with GUI applications
 cask "mactex"
+# AI chat and coding agent
+cask "mistral-vibe-app", pin: true
 # Desktop sync client for Nextcloud software products
 cask "nextcloud"
 # Official Nextcloud Talk Desktop client
