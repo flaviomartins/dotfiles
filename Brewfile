@@ -558,7 +558,7 @@ cask "discord"
 # App to build and share containerised applications and microservices
 cask "docker-desktop", pin: true
 # Client for the Dropbox cloud storage service
-cask "dropbox", pin: true
+cask "dropbox"
 # Utility to support moving and resizing using a modifier key and mouse drag
 cask "easy-move+resize"
 # Matrix collaboration client
