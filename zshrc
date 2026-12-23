@@ -181,18 +181,16 @@ export PATH
 # Load some plugins
 zcomet load agkozak/zsh-z
 
-# The Oh My Zsh ssh-agent plugin expects SHORT_HOST but does not need the full OMZ bootstrap.
-if [[ "$OSTYPE" = darwin* ]]; then
-  SHORT_HOST=$(scutil --get LocalHostName 2>/dev/null) || SHORT_HOST="${HOST/.*/}"
-else
+# On macOS, launchd manages ssh-agent; only use the OMZ ssh-agent plugin elsewhere.
+if [[ "$OSTYPE" != darwin* ]]; then
+  # The Oh My Zsh ssh-agent plugin expects SHORT_HOST but does not need the full OMZ bootstrap.
   SHORT_HOST="${HOST/.*/}"
-fi
 
-# ssh-agent plugin settings
-zstyle :omz:plugins:ssh-agent quiet yes
-zstyle :omz:plugins:ssh-agent lazy yes
-zstyle :omz:plugins:ssh-agent agent-forwarding no
-zcomet load ohmyzsh/ohmyzsh plugins/ssh-agent
+  zstyle :omz:plugins:ssh-agent quiet yes
+  zstyle :omz:plugins:ssh-agent lazy yes
+  zstyle :omz:plugins:ssh-agent agent-forwarding no
+  zcomet load ohmyzsh/ohmyzsh plugins/ssh-agent
+fi
 
 # Better host completion for ssh
 zcomet load sunlei/zsh-ssh
