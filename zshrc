@@ -1,4 +1,5 @@
 # zmodload zsh/zprof
+zmodload zsh/datetime
 
 # Performance optimizations
 DISABLE_AUTO_UPDATE="true"
