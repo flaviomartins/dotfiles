@@ -81,14 +81,14 @@ if command_exists fd; then
 		local query root
 		query=${1:-.}
 		root=${2:-.}
-		command fd --type f --hidden --exclude .git "$query" "$root"
+		command fd --type f --hidden --exclude .git -- "$query" "$root"
 	}
 
 	lsd() {
 		local query root
 		query=${1:-.}
 		root=${2:-.}
-		command fd --max-depth 1 --type d --hidden --exclude .git "$query" "$root"
+		command fd --max-depth 1 --type d --hidden --exclude .git -- "$query" "$root"
 	}
 
 	if command_exists fzf; then
@@ -96,7 +96,7 @@ if command_exists fd; then
 			local query root dir
 			query=${1:-.}
 			root=${2:-.}
-			dir=$(command fd --type d --hidden --exclude .git "$query" "$root" | command fzf --select-1 --exit-0) || return
+			dir=$(command fd --type d --hidden --exclude .git -- "$query" "$root" | command fzf --select-1 --exit-0) || return
 			cd "$dir" || return
 		}
 
@@ -111,7 +111,7 @@ if command_exists fd; then
 				preview_cmd='bat --paging=never --style=plain --color=always --line-range :200 {}'
 			fi
 
-			file=$(command fd --type f --hidden --exclude .git "$query" "$root" | command fzf --select-1 --exit-0 --preview "$preview_cmd") || return
+			file=$(command fd --type f --hidden --exclude .git -- "$query" "$root" | command fzf --select-1 --exit-0 --preview "$preview_cmd") || return
 			${=editor} "$file"
 		}
 	fi
@@ -185,11 +185,7 @@ if command_exists rg; then
 		pattern=$1
 		shift
 
-		if (( $# > 0 )); then
-			command rg --smart-case --hidden --glob '!.git/' "$pattern" "$@"
-		else
-			command rg --smart-case --hidden --glob '!.git/' "$pattern"
-		fi
+		command rg --smart-case --hidden --glob '!.git/' -- "$pattern" "$@"
 	}
 fi
 
@@ -199,11 +195,7 @@ fi
 
 if command_exists jq; then
 	json() {
-		if (( $# )); then
-			command jq . "$@"
-		else
-			command jq .
-		fi
+		command jq . "$@"
 	}
 fi
 
@@ -290,23 +282,20 @@ if command_exists tar; then
 		destination=${2:-.}
 
 		local -a files
-		files=( ${(N)~pattern} )
+		files=( ${(No)~pattern} )
 
 		(( ${#files} > 0 )) || {
 			print -u2 "no files matching pattern: $pattern"
 			return 1
 		}
 
-		local -a sorted_files
-		sorted_files=( ${(f)"$(printf '%s\n' "${files[@]}" | LC_ALL=C command sort)"} )
-
 		command mkdir -p -- "$destination" || return
 
 		if (( concat_mode )); then
-			command cat -- "${sorted_files[@]}" | command tar -xzi -f - -C "$destination" || return
+			command cat -- "${files[@]}" | command tar -xzi -f - -C "$destination" || return
 		else
 			local file
-			for file in "${sorted_files[@]}"; do
+			for file in "${files[@]}"; do
 				command tar -xzf "$file" -C "$destination" || return
 			done
 		fi
@@ -377,22 +366,11 @@ fi
 
 # Honeyman's "idiom" command.
 honey() {
-	local limit
-	limit=${1:-0}
-
+	local limit=0
 	if (( $# > 0 )) && [[ $1 == <-> ]]; then
+		limit=$1
 		shift
-	elif (( $# > 0 )); then
-		limit=0
 	fi
-
-	if [[ $limit != <-> ]]; then
-		print -u2 'usage: honey [top_n] [file ...]'
-		return 2
-	fi
-
-	local -a files
-	files=("$@")
 
 	local awk_script='
 		{ count[$0]++ }
@@ -404,9 +382,9 @@ honey() {
 	'
 
 	if (( limit > 0 )); then
-		command awk "$awk_script" "${files[@]}" | command sort -rn | command head -n "$limit"
+		command awk "$awk_script" "$@" | command sort -rn | command head -n "$limit"
 	else
-		command awk "$awk_script" "${files[@]}" | command sort -rn
+		command awk "$awk_script" "$@" | command sort -rn
 	fi
 }
 
