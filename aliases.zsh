@@ -198,15 +198,21 @@ if command_exists gron; then
 fi
 
 if command_exists jq; then
-	alias jq='jq -C'
-
 	json() {
 		if (( $# )); then
-			command jq -C . "$@"
+			command jq . "$@"
 		else
-			command jq -C .
+			command jq .
 		fi
 	}
+fi
+
+if command_exists curl; then
+	alias curlb='curl -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"'
+fi
+
+if command_exists wget; then
+	alias wgetb='wget -U "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"'
 fi
 
 if command_exists http; then
@@ -316,19 +322,19 @@ if command_exists wget2; then
 			return 2
 		}
 
-		local url destination host_and_path path trimmed_path cut_dirs
+		local url destination host_and_path url_path trimmed_path cut_dirs
 		url=${1%/}
 		destination=${2:-.}
 		cut_dirs=0
 
 		host_and_path=${url#*://}
 		if [[ $host_and_path == */* ]]; then
-			path=/${host_and_path#*/}
+			url_path=/${host_and_path#*/}
 		else
-			path=/
+			url_path=/
 		fi
 
-		trimmed_path=${path#/}
+		trimmed_path=${url_path#/}
 		trimmed_path=${trimmed_path%/}
 
 		if [[ -n $trimmed_path ]]; then
@@ -338,7 +344,11 @@ if command_exists wget2; then
 		command wget2 \
 			--mirror \
 			--no-parent \
+			--no-robots \
 			--continue \
+			--tries=3 \
+			--retry-connrefused \
+			--trust-server-names \
 			--no-host-directories \
 			--cut-dirs="$cut_dirs" \
 			--directory-prefix="$destination" \
@@ -354,11 +364,13 @@ if command_exists lftp; then
 			return 2
 		}
 
-		local url destination
+		local url destination escaped_dest
 		url=${1%/}
 		destination=${2:-.}
+		escaped_dest=${destination//\\/\\\\}
+		escaped_dest=${escaped_dest//\"/\\\"}
 
-		command lftp "$url/" -e "set cmd:fail-exit yes; mirror --continue --only-newer --verbose=1 . \"$destination\"; bye"
+		command lftp "$url/" -e "set cmd:fail-exit yes; mirror --continue --only-newer --verbose=1 . \"$escaped_dest\"; bye"
 	}
 	alias lmirror='mirror_lftp'
 fi
@@ -382,24 +394,19 @@ honey() {
 	local -a files
 	files=("$@")
 
+	local awk_script='
+		{ count[$0]++ }
+		END {
+			for (line in count) {
+				printf "%7d %s\n", count[line], line
+			}
+		}
+	'
+
 	if (( limit > 0 )); then
-		command awk '
-			{ count[$0]++ }
-			END {
-				for (line in count) {
-					printf "%7d %s\n", count[line], line
-				}
-			}
-		' "${files[@]}" | command sort -rn | command head -n "$limit"
+		command awk "$awk_script" "${files[@]}" | command sort -rn | command head -n "$limit"
 	else
-		command awk '
-			{ count[$0]++ }
-			END {
-				for (line in count) {
-					printf "%7d %s\n", count[line], line
-				}
-			}
-		' "${files[@]}" | command sort -rn
+		command awk "$awk_script" "${files[@]}" | command sort -rn
 	fi
 }
 

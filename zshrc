@@ -1,5 +1,6 @@
 # zmodload zsh/zprof
 zmodload zsh/datetime
+zmodload -F zsh/stat b:zstat
 
 # Performance optimizations
 DISABLE_AUTO_UPDATE="true"
@@ -38,102 +39,7 @@ else
   zcomet() { return 0; }
 fi
 
-# Load some plugins
-zcomet load agkozak/zsh-z
-
-# The Oh My Zsh ssh-agent plugin expects SHORT_HOST but does not need the full OMZ bootstrap.
-if [[ "$OSTYPE" = darwin* ]]; then
-  SHORT_HOST=$(scutil --get LocalHostName 2>/dev/null) || SHORT_HOST="${HOST/.*/}"
-else
-  SHORT_HOST="${HOST/.*/}"
-fi
-
-# ssh-agent plugin settings
-zstyle :omz:plugins:ssh-agent quiet yes
-zstyle :omz:plugins:ssh-agent lazy yes
-zstyle :omz:plugins:ssh-agent agent-forwarding yes
-zcomet load ohmyzsh/ohmyzsh plugins/ssh-agent
-
-# Better host completion for ssh
-zcomet load sunlei/zsh-ssh
-
-# Powerlevel10k
-zcomet load romkatv/powerlevel10k
-
-# Load additional completion definitions before compinit.
-zcomet load zsh-users/zsh-completions
-zcomet load conda-incubator/conda-zsh-completion
-
-# Load additional completion definitions from uv/mise
-[[ -d "$HOME/.local/share/zsh/site-functions" ]] && fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
-
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
-# End of Docker CLI completions
-
-# Run compinit and compile its cache (cache completions aggressively)
-autoload -Uz compinit
-typeset -g ZSH_COMPDUMP="${ZDOTDIR:-$HOME}/.zcompdump"
-# Refresh completion discovery immediately: rm -f ~/.zcompdump ~/.zcompdump.zwc && exec zsh
-typeset -g ZSH_COMPINIT_REFRESH_SECONDS=$((7 * 24 * 60 * 60))
-typeset -gi zcompdump_mtime=0
-
-if [[ -f "$ZSH_COMPDUMP" ]]; then
-  if [[ "$OSTYPE" = darwin* ]]; then
-    zcompdump_mtime=$(/usr/bin/stat -f '%m' "$ZSH_COMPDUMP" 2>/dev/null)
-  else
-    zcompdump_mtime=$(/usr/bin/stat -c '%Y' "$ZSH_COMPDUMP" 2>/dev/null)
-  fi
-fi
-if (( EPOCHSECONDS - zcompdump_mtime > ZSH_COMPINIT_REFRESH_SECONDS )); then
-  compinit -d "$ZSH_COMPDUMP"
-  zcompile "$ZSH_COMPDUMP" &! 2>/dev/null
-else
-  compinit -C -d "$ZSH_COMPDUMP"
-fi
-
-# Register explicitly because the cached compinit scan may predate the plugin.
-autoload -Uz _conda
-compdef _conda conda mamba micromamba
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-
-# You may need to manually set your language environment.
-# Avoid LC_ALL globally so category-specific locale settings can still apply.
-export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-export EDITOR='nvim'
-export VISUAL="$EDITOR"
-
-# Aliases
-[ -f ~/.aliases.zsh ] && source ~/.aliases.zsh
-
-# Terraform
-[ -f ~/.terraform.zsh ] && source ~/.terraform.zsh
-
-# History settings
-setopt extended_history
-setopt inc_append_history
-setopt share_history
-setopt hist_ignore_dups
-setopt hist_ignore_all_dups
-setopt hist_expire_dups_first
-setopt hist_save_no_dups
-setopt hist_ignore_space
-setopt hist_verify
-setopt interactivecomments
-export HISTFILE=~/.zsh_history
-export HISTFILESIZE=50000
-export HISTSIZE=50000
-export HISTTIMEFORMAT="[%F %T] "
-export HISTORY_IGNORE="(ls|ll|cd *|pwd|exit|clear)"
-
-# PATH
+# PATH (initialized before compinit and aliases so conditional checks see installed tools)
 typeset -U path PATH
 
 path_contains() {
@@ -264,6 +170,107 @@ export GOPATH="$HOME/go"
 export CARGO_HOME="$HOME/.cargo"
 [[ -d "$CARGO_HOME/bin" ]] && path_prepend "$CARGO_HOME/bin"
 
+# pixi
+path_prepend_optional "$HOME/.pixi/bin"
+
+# local bin
+path_prepend_optional "$HOME/.local/bin"
+
+export PATH
+
+# Load some plugins
+zcomet load agkozak/zsh-z
+
+# The Oh My Zsh ssh-agent plugin expects SHORT_HOST but does not need the full OMZ bootstrap.
+if [[ "$OSTYPE" = darwin* ]]; then
+  SHORT_HOST=$(scutil --get LocalHostName 2>/dev/null) || SHORT_HOST="${HOST/.*/}"
+else
+  SHORT_HOST="${HOST/.*/}"
+fi
+
+# ssh-agent plugin settings
+zstyle :omz:plugins:ssh-agent quiet yes
+zstyle :omz:plugins:ssh-agent lazy yes
+zstyle :omz:plugins:ssh-agent agent-forwarding no
+zcomet load ohmyzsh/ohmyzsh plugins/ssh-agent
+
+# Better host completion for ssh
+zcomet load sunlei/zsh-ssh
+
+# Powerlevel10k
+zcomet load romkatv/powerlevel10k
+
+# Load additional completion definitions before compinit.
+zcomet load zsh-users/zsh-completions
+zcomet load conda-incubator/conda-zsh-completion
+
+# Load additional completion definitions from uv/mise
+[[ -d "$HOME/.local/share/zsh/site-functions" ]] && fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
+# End of Docker CLI completions
+
+# Run compinit and compile its cache (cache completions aggressively)
+autoload -Uz compinit
+typeset -g ZSH_COMPDUMP="${ZDOTDIR:-$HOME}/.zcompdump"
+# Refresh completion discovery immediately: rm -f ~/.zcompdump ~/.zcompdump.zwc && exec zsh
+typeset -g ZSH_COMPINIT_REFRESH_SECONDS=$((7 * 24 * 60 * 60))
+typeset -gi zcompdump_mtime=0
+
+if [[ -f "$ZSH_COMPDUMP" ]]; then
+  typeset -A _zcompdump_stat
+  if zstat -H _zcompdump_stat -- "$ZSH_COMPDUMP" 2>/dev/null; then
+    zcompdump_mtime=${_zcompdump_stat[mtime]:-0}
+  fi
+  unset _zcompdump_stat
+fi
+if (( EPOCHSECONDS - zcompdump_mtime > ZSH_COMPINIT_REFRESH_SECONDS )); then
+  compinit -d "$ZSH_COMPDUMP"
+  zcompile "$ZSH_COMPDUMP" &! 2>/dev/null
+else
+  compinit -C -d "$ZSH_COMPDUMP"
+fi
+
+# Register explicitly because the cached compinit scan may predate the plugin.
+autoload -Uz _conda
+compdef _conda conda mamba micromamba
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# fzf
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+# You may need to manually set your language environment.
+# Avoid LC_ALL globally so category-specific locale settings can still apply.
+export LANG=en_US.UTF-8
+
+# Preferred editor for local and remote sessions
+export EDITOR='nvim'
+export VISUAL="$EDITOR"
+
+# Aliases
+[ -f ~/.aliases.zsh ] && source ~/.aliases.zsh
+
+# Terraform
+[ -f ~/.terraform.zsh ] && source ~/.terraform.zsh
+
+# History settings
+setopt extended_history
+setopt share_history
+setopt hist_ignore_dups
+setopt hist_ignore_all_dups
+setopt hist_expire_dups_first
+setopt hist_save_no_dups
+setopt hist_ignore_space
+setopt hist_verify
+setopt interactivecomments
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+HISTORY_IGNORE="(ls|ll|cd *|pwd|exit|clear)"
+
 # It is good to load these popular plugins last, and in this order:
 zcomet load zsh-users/zsh-autosuggestions
 zcomet load zsh-users/zsh-syntax-highlighting
@@ -277,13 +284,6 @@ if (( $+commands[atuin] )); then
   }
   add-zsh-hook precmd _load_atuin
 fi
-
-# zprof
-
-# local bin
-path_prepend_optional "$HOME/.local/bin"
-
-export PATH
 
 # Lazy-load conda/mamba to keep interactive startup fast.
 export _CONDA_ROOT="$HOME/miniforge3"
@@ -311,14 +311,32 @@ if [[ -x "$_CONDA_ROOT/bin/conda" || -x "$_CONDA_ROOT/bin/mamba" ]]; then
   mamba() { load_conda_stack && mamba "$@"; }
 fi
 
+_source_cached_completion() {
+  local name="$1" bin="$2"
+  shift 2
+  local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+  local cache_file="$cache_dir/_${name}.zsh"
+  if [[ ! -s "$cache_file" || "$bin" -nt "$cache_file" ]]; then
+    command mkdir -p "$cache_dir" || return 1
+    if "$bin" "$@" >| "${cache_file}.tmp" 2>/dev/null; then
+      command mv -f "${cache_file}.tmp" "$cache_file"
+    else
+      command rm -f "${cache_file}.tmp"
+      return 1
+    fi
+  fi
+  source "$cache_file"
+}
+
 if [[ -x "$HOME/.local/bin/mise" ]]; then
   eval "$("$HOME/.local/bin/mise" activate --quiet zsh)"
-  eval "$("$HOME/.local/bin/mise" completion zsh)"
+  _source_cached_completion mise "$HOME/.local/bin/mise" completion zsh
 fi
 
 if [[ -x "$HOME/.pixi/bin/pixi" ]]; then
-  path_prepend_optional "$HOME/.pixi/bin"
-  eval "$("$HOME/.pixi/bin/pixi" completion --shell zsh)"
+  _source_cached_completion pixi "$HOME/.pixi/bin/pixi" completion --shell zsh
 fi
+
+# zprof
 
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

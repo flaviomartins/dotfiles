@@ -1,13 +1,18 @@
 [settings]
 idiomatic_version_file_enable_tools = ["java", "node", "ruby", "rust", "python"]
 idiomatic_version_file_disable_files = ["node:package.json"]
-env_file = "true"
 
 [settings.self_update]
 auto = true
 
+[env]
+_.file = [
+  { path = "{{ cwd }}/.env", find_up = true },
+  { path = "{{ cwd }}/.env.local", find_up = true },
+]
+
 [tools]
-awscli = { version = "latest", symlink_bins = "true" }
+awscli = { version = "latest", symlink_bins = true }
 go = "1.28rc1"
 java = "lts"
 maven = "latest"

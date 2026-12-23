@@ -32,7 +32,7 @@ links before running `rcup`.
 - `ssh/config` and `ssh/config.d/`: SSH client settings and host-specific
   snippets.
 - `Brewfile`: Homebrew formulae, applications, and editor extensions.
-- `config/`: application configuration such as Ghostty, direnv, mise, and Nix.
+- `config/`: application configuration such as Ghostty, mise, and Nix.
 
 ## Personal settings
 

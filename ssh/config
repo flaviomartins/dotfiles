@@ -3,26 +3,30 @@ Include ~/.ssh/config.d/*.conf
 
 # Global settings applied to all hosts
 Host *
+  # Ignore macOS-specific options when using Homebrew OpenSSH or Linux
+  IgnoreUnknown UseKeychain
   # Keep the connection open by sending a signal every 60 seconds
   ServerAliveInterval 60
   # Disconnect after 120 failed alive signals (approx 2 hours)
   ServerAliveCountMax 120
-  # Optimize multiple connections to the same host
+  # Optimize multiple connections to the same host (%C avoids socket path length limits)
   ControlMaster auto
-  ControlPath ~/.ssh/sockets/%r@%h-%p
+  ControlPath ~/.ssh/sockets/%C
   ControlPersist 600
-  # Default compression can help on slower connections
-  Compression yes
+  # Disable compression (typically faster on modern networks; enable per-host on slow links)
+  Compression no
   # Use public key authentication by default
   PubkeyAuthentication yes
-  # Preferred authentication methods
-  PreferredAuthentications publickey,password
-  # Disable strict host key checking for new hosts (use with caution)
+  # Preferred authentication methods (includes keyboard-interactive for 2FA/PAM)
+  PreferredAuthentications publickey,keyboard-interactive,password
+  # Automatically accept and record new host keys (still rejects changed keys)
   StrictHostKeyChecking accept-new
   # Enable visual host key verification
   VisualHostKey yes
   # Add private keys to the ssh-agent automatically
   AddKeysToAgent yes
+  # Store passphrases in macOS Keychain when using system ssh
+  UseKeychain yes
   # Disable agent forwarding by default; enable only for trusted hosts
   ForwardAgent no
   # Prefer hybrid post-quantum key exchange algorithms

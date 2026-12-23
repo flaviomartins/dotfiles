@@ -6,11 +6,8 @@ export LANG=en_US.UTF-8
 # Leave LC_ALL unset so callers can override individual locale categories.
 
 # Preferred editor for local and remote sessions
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='nvim'
-else
-  export EDITOR='nvim'
-fi
+export EDITOR='nvim'
+export VISUAL="$EDITOR"
 
 path_prepend() {
   [ -d "$1" ] || return 0
@@ -33,8 +30,8 @@ export GOPATH="${GOPATH:-$HOME/go}"
 export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
 path_prepend "$GOPATH/bin"
 path_prepend "$CARGO_HOME/bin"
-path_prepend "$HOME/.local/bin"
 path_prepend "$HOME/.pixi/bin"
+path_prepend "$HOME/.local/bin"
 
 if [ -x "$HOME/.local/bin/mise" ]; then
   eval "$("$HOME/.local/bin/mise" activate bash)"
