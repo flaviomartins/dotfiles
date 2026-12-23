@@ -1,39 +1,29 @@
-# Include files in the config.d directory for modular configuration
+# Host-specific overrides (must precede Host * because SSH uses first-match-wins)
 Include ~/.ssh/config.d/*.conf
 
-# Global settings applied to all hosts
 Host *
-  # Ignore macOS-specific options when using Homebrew OpenSSH or Linux
   IgnoreUnknown UseKeychain
-  # Keep the connection open by sending a signal every 60 seconds
+
+  # Connection & multiplexing
   ServerAliveInterval 60
-  # Disconnect after 120 failed alive signals (approx 2 hours)
-  ServerAliveCountMax 120
-  # Optimize multiple connections to the same host (%C avoids socket path length limits)
+  ServerAliveCountMax 10
   ControlMaster auto
   ControlPath ~/.ssh/sockets/%C
-  ControlPersist 600
-  # Disable compression (typically faster on modern networks; enable per-host on slow links)
-  Compression no
-  # Use public key authentication by default
-  PubkeyAuthentication yes
-  # Preferred authentication methods (includes keyboard-interactive for 2FA/PAM)
+  ControlPersist 10m
+
+  # Authentication & agent
   PreferredAuthentications publickey,keyboard-interactive,password
-  # Automatically accept and record new host keys (still rejects changed keys)
-  StrictHostKeyChecking accept-new
-  # Enable visual host key verification
-  VisualHostKey yes
-  # Add private keys to the ssh-agent automatically
+  IdentitiesOnly yes
   AddKeysToAgent yes
-  # Store passphrases in macOS Keychain when using system ssh
   UseKeychain yes
-  # Disable agent forwarding by default; enable only for trusted hosts
   ForwardAgent no
-  # Prefer hybrid post-quantum key exchange algorithms
-  KexAlgorithms ^mlkem768x25519-sha256
-  # Prefer hybrid post-quantum public key algorithms
-  PubkeyAcceptedAlgorithms ^ssh-mldsa44-ed25519
-  # Prefer hybrid post-quantum host key algorithms
-  HostKeyAlgorithms ^ssh-mldsa44-ed25519
-  # Prefer hardware-accelerated ciphers
+
+  # Host verification
+  StrictHostKeyChecking accept-new
+  HashKnownHosts yes
+  VisualHostKey yes
+
+  # Cryptography (AEAD-only ciphers; prefer hybrid post-quantum signatures)
+  PubkeyAcceptedAlgorithms ^ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
+  HostKeyAlgorithms ^ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
   Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,chacha20-poly1305@openssh.com

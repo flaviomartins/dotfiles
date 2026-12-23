@@ -47,6 +47,8 @@
 # Signing & commits
 [gpg]
 	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 [commit]
 	template = ~/.gitmessage
 	gpgsign = true
