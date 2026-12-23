@@ -1,4 +1,4 @@
-# This is Git's per-user configuration file.
+# Identity
 [user]
 	name = Flavio Martins
 	email = flavio.f.martins@tecnico.ulisboa.pt
@@ -7,6 +7,8 @@
 	path = ~/.gitconfig-personal
 [github]
 	user = flaviomartins
+
+# Credentials
 [credential]
 	helper = osxkeychain
 [credential "https://github.com"]
@@ -15,92 +17,93 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !gh auth git-credential
-[core]
-	# Ensure that no CRLF line endings are ever written to the repository
-	autocrlf = input
+[credential "https://git.heroku.com"]
+	helper =
+	helper = !heroku git:credentials
 
-	# Use custom `.gitignore` and `.gitattributes`
+# Core
+[core]
+	autocrlf = input
 	excludesfile = ~/.gitignore
 	attributesfile = ~/.gitattributes
-
-	# Treat spaces before tabs and all kinds of trailing whitespace as an error
-	# [default] trailing-space: looks for spaces at the end of a line
-	# [default] space-before-tab: looks for spaces before tabs at the beginning of a line
 	whitespace = space-before-tab,-indent-with-non-tab,trailing-space
-
-	# Make `git rebase` safer on macOS
-	# More info: <http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/>
-	trustctime = false
-
-	# Prevent showing files whose names contain non-ASCII symbols as unversioned.
-	# http://michael-kuehnel.de/git/2014/11/21/git-mac-osx-and-german-umlaute.html
 	precomposeunicode = true
-
-	# Speed up commands involving untracked files such as `git status`.
-	# https://git-scm.com/docs/git-update-index#_untracked_cache
 	untrackedCache = true
-
-	# Use nvim as the default editor
+	fsmonitor = true
 	editor = nvim
-
-	# Use delta as the default pager
 	pager = delta
-[delta]
-	features = decorations
-	light = false
-	line-numbers = true
-	navigate = true
-	side-by-side = false
-	whitespace-error-style = 22 reverse
-[difftool]
-	prompt = false
-[difftool "difftastic"]
-	cmd = difft "$LOCAL" "$REMOTE"
-[pager]
-	difftool = true
+
+# Display & navigation
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+	gpgsign = true
 [log]
 	date = auto:human
-[color]
-	ui = true
-[interactive]
-	diffFilter = delta --color-only --features=interactive
-[sequence]
-	editor = interactive-rebase-tool
+
+# Signing & commits
+[gpg]
+	format = ssh
+[commit]
+	template = ~/.gitmessage
+	gpgsign = true
+	verbose = true
+
+# Diffs & pager
 [diff]
 	algorithm = histogram
 	colorMoved = default
 	colorMovedWS = ignore-space-change
-	renames = true
+	mnemonicPrefix = true
 	tool = difftastic
 [diff "sqldiff"]
 	command = sh -c 'sqldiff "$1" "$4"'
 [diff "sqlite3"]
 	binary = true
 	textconv = sh -c 'sqlite3 -readonly "$1" .dump' -
+[difftool]
+	prompt = false
+[difftool "difftastic"]
+	cmd = difft "$LOCAL" "$REMOTE"
+[pager]
+	difftool = true
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	whitespace-error-style = 22 reverse
+
+# Branching, syncing & history
+[init]
+	defaultBranch = main
 [fetch]
 	prune = true
 	pruneTags = true
-[merge]
-	conflictStyle = zdiff3
-[init]
-	defaultBranch = main
 [push]
-	default = current
+	default = simple
 	followTags = true
 	autoSetupRemote = true
 [pull]
 	rebase = true
+[merge]
+	conflictStyle = zdiff3
 [rebase]
 	autoSquash = true
 	autoStash = true
 	updateRefs = true
+	missingCommitsCheck = warn
+[sequence]
+	editor = interactive-rebase-tool
 [rerere]
 	enabled = true
+
+# Misc
 [help]
 	autocorrect = prompt
-[commit]
-	template = ~/.gitmessage
-	gpgsign = true
 [alias]
 	dft = difftool
 [filter "lfs"]
@@ -108,9 +111,3 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-[gpg]
-	format = ssh
-[tag]
-	gpgsign = true
-[credential "https://git.heroku.com"]
-	helper = !heroku git:credentials
