@@ -621,10 +621,12 @@ cask "obsidian"
 cask "omnigraffle"
 # The official CLI for the OpenAI API.
 cask "openai/tools/openai", trusted: true
+# Instant actions for selected text
+cask "openclip"
+# Local-first alternative to Logitech Options+ for HID++ devices
+cask "openlogi"
 # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
-# Used to access context-specific actions when text is selected
-cask "popclip"
 # Bridges Proton Mail to email clients supporting IMAP and SMTP protocols
 cask "proton-mail-bridge"
 # Quick Look generator for Markdown files
