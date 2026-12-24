@@ -305,8 +305,6 @@ brew "lame"
 brew "lazydocker"
 # Simple terminal UI for git commands
 brew "lazygit"
-# Library for decimal floating point arithmetic
-brew "mpdecimal"
 # Pager program similar to more
 brew "less"
 # Cryptography and SSL/TLS Toolkit
@@ -369,6 +367,8 @@ brew "make"
 brew "mbedtls"
 # High performance static file server
 brew "miniserve"
+# Library for decimal floating point arithmetic
+brew "mpdecimal"
 # Minimal CLI coding agent
 brew "mistral-vibe"
 # Nice to use pager for humans
@@ -405,8 +405,6 @@ brew "nss"
 brew "opencore-amr"
 # C library to read whole-slide images (a.k.a. virtual slides)
 brew "openslide"
-# OpenBSD freely-licensed SSH connectivity tools
-brew "openssh"
 # PNG file optimizer
 brew "optipng"
 # Oil Runtime Compiler (ORC)
