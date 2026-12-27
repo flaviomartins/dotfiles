@@ -122,7 +122,7 @@ brew "dua-cli"
 # Disk Usage/Free Utility - a better 'df' alternative
 brew "duf"
 # Classic UNIX line editor
-brew "ed", link: false
+brew "ed"
 # International domain name library (IDNA2008, Punycode and TR46)
 brew "libidn2"
 # ASN.1 structure parser library
