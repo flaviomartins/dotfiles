@@ -23,7 +23,7 @@ Host *
   HashKnownHosts yes
   VisualHostKey yes
 
-  # Cryptography (AEAD-only ciphers; prefer hybrid post-quantum signatures)
-  PubkeyAcceptedAlgorithms ^ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
-  HostKeyAlgorithms ^ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
+  # Cryptography (AEAD-only ciphers; prefer hybrid post-quantum signatures as in OpenSSH 10.7+)
+  PubkeyAcceptedAlgorithms ^ssh-mldsa*-cert,ssh-mldsa*
+  HostKeyAlgorithms ^ssh-mldsa*-cert,ssh-mldsa*
   Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,chacha20-poly1305@openssh.com
