@@ -134,7 +134,6 @@ if (( __HOMEBREW_FOUND )); then
 
   # Networking/transfer
   path_prepend "$BREW_PREFIX/opt/curl/bin"
-  path_prepend "$BREW_PREFIX/opt/ssh-copy-id/bin"
 
   # Crypto/TLS
   # Normalize OpenSSL aliases so only one canonical OpenSSL bin is kept in PATH.
