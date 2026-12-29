@@ -475,8 +475,6 @@ brew "sqlite-rsync"
 brew "srt"
 # Recursive piecewise hashing tool
 brew "ssdeep"
-# Add a public key to a remote machine's authorized_keys file
-brew "ssh-copy-id"
 # AV1 encoder
 brew "svt-av1"
 # Tool Command Language
